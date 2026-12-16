@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos538.Results.asymptotic",
+    "Erdos538.Results.uniform_estimate",
+    "Erdos538.Results.finite_estimate",
+    "Erdos538.Results.restricted_primes",
+    "Erdos538.Results.growing_multiplicity",
+    "Erdos538.Results.extremal_limits",
+    "Erdos538.Results.constant_iff",
+    "Erdos538.Results.existence_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

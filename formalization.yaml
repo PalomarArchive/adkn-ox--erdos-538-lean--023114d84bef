@@ -1,0 +1,230 @@
+version: v0.4
+
+project:
+  name: "Maximal reciprocal sums and Poisson averages of Turán densities in Erdős problem 538"
+  description: >-
+    Let M_r(N) be the largest reciprocal sum of a subset A of
+    {1, …, N} for which each integer has at most r representations as pa
+    with p prime and a in A. For j ≥ 1 let c(r,j) be the largest density
+    of a family of j-subsets of a set of j³ elements with at most r members
+    in each (j+1)-subset. Put c(r,0) = 1 and L = log log N. Uniformly for
+    integers r ≥ 2, M_r(N) is asymptotic to the sum of c(r,j)L^j/j! over
+    j ≥ 0. The same estimate holds with the sum stopped at ⌊2L⌋. For an
+    arbitrary set of allowed primes, the Poisson mean is the sum λ of their
+    reciprocals up to N. As λ and r / log λ tend to infinity, the maximum
+    is asymptotic to the Nth harmonic number times min(1, r/λ). For fixed r
+    in the original problem, a positive leading constant on the scale
+    log N / L exists if and only if j c(r,j) converges, in which case its
+    limit is the leading constant.
+  authors: ["Adam Henriksson"]
+  responsible_maintainers: ["Adam Henriksson"]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: ["11B75", "11N25", "05D05", "05C65"]
+
+sources:
+  - title: "A solution to the asymptotic form of Erdős problem 538"
+    authors: ["Adam Henriksson"]
+    id: "https://doi.org/10.5281/zenodo.25267794"
+    type: paper
+    location: "Version 2, 16 December 2026. Theorems 1, 2 and 5, equations (1)–(4) and (11), and Section 11."
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The deposited Lean 4.33.1 sources include the base proof by Christopher
+      Hamilton and the finite construction formalized by William J. Blair.
+      The licence of the preprint applies to the original material. The
+      adapted sources retain their respective notices in licenses/.
+  - title: "Reciprocal mass with bounded prime multiplicities"
+    authors: ["Adam Henriksson"]
+    id: "https://doi.org/10.5281/zenodo.24963655"
+    type: paper
+    location: "Version 1, 8 December 2026"
+    relationship: other
+    note: "First deposit of the formula. The Zenodo record is titled 538. The paper title follows the bibliography of v2."
+  - title: "Reciprocal mass with bounded prime multiplicities"
+    authors: ["Adam Henriksson"]
+    id: "https://github.com/adkn-ox/erdos-number-theory-preprints/blob/47a81628bd5b3e09309c3fa13199d28c908edf21/erdos-538/Erdos-538-reciprocal-mass.pdf"
+    type: paper
+    location: "Version 1.1, Theorem 1, Lemma 3 and Section 9"
+    relationship: other
+    note: "Version used for Hamilton’s Lean formalization. Its relative error bound is weaker than that of v2."
+  - title: "Problems and results on combinatorial number theory"
+    authors: ["Paul Erdős"]
+    id: "https://www.renyi.hu/~p_erdos/1973-21.pdf"
+    type: paper
+    location: "A Survey of Combinatorial Theory (1973), 117–138, p. 124, (4.5)"
+    relationship: background
+    note: "The original upper bound and the question of improving it."
+  - title: "Erdős Problems, problem 538"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "Editor of the problem collection"
+      - name: "Paul Erdős"
+        role: "Problem proposer"
+    id: "https://www.erdosproblems.com/538"
+    type: other
+    relationship: background
+    note: "The collection asks for the best possible upper bound. The selected formulation asks for an asymptotic equivalent."
+  - title: "Construction for Erdős problem 538"
+    authors: ["Colin Snyder"]
+    id: "https://www.erdosproblems.com/forum/thread/538/proof-claims"
+    type: web discussion
+    location: "Announcement of 15 July 2026"
+    relationship: background
+    note: "The matching order of growth and the finite field construction used in Lemma 3 through Blair’s proof."
+  - title: "An Explicit Asymptotic Formula for Erdős Problem #538 via Finite Hypergraph Layer Densities: A Formally Verified Proof in Lean 4"
+    authors: ["Raditya Muhyidin Wijaya"]
+    id: "https://doi.org/10.5281/zenodo.25177732"
+    type: paper
+    relationship: background
+    note: "Deposit of 14 December 2026. A separate formula with the same ground set for all layers. Section 7 compares the two equivalents."
+  - title: "The sharp density when the number of forbidden facets grows"
+    authors: ["Cinna Davis"]
+    id: "https://github.com/1337isnot1337/solved-conjectures/blob/8665717c8f4ea2c19a1f4ca0f8054e251ef8dad4/results/turan-growing-facets/PROOF.md"
+    type: other
+    relationship: background
+    note: "The collection credits GPT Astra and Cinna Davis. This subsequent result allows arbitrarily slow growth of the multiplicity. Theorem 2 retains the stronger hypothesis of v2."
+  - title: "Turán densities of hypergraph augmentations"
+    authors: ["Oleg Pikhurko", "Jiabao Yang", "Xiutao Zhu"]
+    id: "https://arxiv.org/abs/2610.11757v2"
+    type: paper
+    location: "Theorem 1.1 and Corollary 1.4"
+    relationship: background
+    note: "These lower estimates enter the separate conditional transfer in Section 8. None of the eight selected theorems assumes them."
+
+related_formalizations:
+  - id: "https://zenodo.org/records/25267794"
+    relationship: adapts
+    note: "Lean 4.35.0 port of the v2 archive, including the sharper bounds, the restricted problem and the limit criterion."
+  - id: "https://github.com/hamiltoneyeinc/erdos538-lean/tree/b2d7fe02521c39dc0fd34e1c9990607acd16785f"
+    relationship: builds-on
+    note: >-
+      Christopher Hamilton independently formalized the v1.1 equivalent,
+      density comparisons, harmonic transfer and first strict loss. The
+      eight base modules and their aggregate are adapted from this work.
+      Portions of the proof for restricted primes also adapt that transfer.
+  - id: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-538/Research/AsymptoticPalette.lean"
+    relationship: adapts
+    note: >-
+      William J. Blair’s finite field construction in AsymptoticPalette.lean
+      and its dependencies forms the IsotropicKernel sections of Revision.lean.
+      The conversion to density and amplification are in the v2 extension.
+  - id: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-538/Research/FinalMatchingOrder.lean"
+    relationship: other
+    note: "William J. Blair’s proof of the matching order of growth."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/538.lean"
+    relationship: adapts
+    note: "The Formal Conjectures Authors supplied the arithmetic definitions and the question. The answer is specified by the finite densities in the Challenge."
+  - id: "https://github.com/deetilya/erdos-538-prime-representations/blob/481d6f46d86199b1c59c30f66bfdf91c319df8a7/README.md"
+    relationship: independent
+    note: "Raditya Muhyidin Wijaya’s alternative expression is compared in Revision.answers_equivalent. No code from that proof is used."
+  - id: "https://github.com/asieke/open-math-agents/blob/585e5906e5da6a6addfb48f9a2d2bee4526c82ba/proofs/Erdos538.erdos_538.lean"
+    relationship: independent
+    note: "A collision sum formula by @asieke. The source credits @grigiq for the idea and coefficient r − 1 in its arithmetic upper bound."
+
+status:
+  scope: >-
+    Unconditional proofs of Theorems 1, 2 and 5 of v2. The criterion
+    identifies a leading constant if it exists. Convergence for fixed r
+    is open. The stronger lower estimates in (12), Corollary 6 and the
+    separate numerical enumerations are outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Erdos538.Results.asymptotic
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Erdos538.Results.uniform_estimate
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Erdos538.Results.finite_estimate
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Erdos538.Results.restricted_primes
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Erdos538.Results.growing_multiplicity
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Erdos538.Results.extremal_limits
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Erdos538.Results.constant_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Erdos538.Results.existence_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: other
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        Main AI contribution to the mathematical proof. Section 11 of v2
+        records assistance with the research, programs and draft.
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean extensions for v2, verification programs, port to Lean 4.35.0,
+        Challenge and Solution statements, documentation and local checks.
+    - method: other
+      tool_setup: >-
+        Hamilton’s AUTHORS.md records assistance from Google Gemini,
+        Anthropic Claude and OpenAI Codex with the base proof and its checks.
+
+fidelity:
+  divergences: >-
+    No known change to the selected mathematical assertions. The natural
+    number m = 0 has no representation since a is positive. Prime subsets
+    are arbitrary sets of natural numbers filtered by primality. The bound
+    N ≥ 3 is automatic for large reciprocal prime sum. The quantified bound
+    B log t ≤ r for each tolerance is the uniform form of r / log t tending
+    to infinity. The original question is read in its asymptotic sense.
+
+review:
+  status: unchecked
+  notes: >-
+    Christopher Hamilton independently formalized the earlier main result.
+    Version 2 has not been peer reviewed. VERIFICATION.md describes the
+    local checks. Priority among proposed solutions is not asserted.
+
+alignment:
+  namespace: Erdos538.Results
+  statements:
+    - source: "Theorem 1 and the Formal Conjectures formulation of problem 538"
+      lean: Erdos538.Results.asymptotic
+      module: Solution
+      status: proved
+    - source: "Theorem 1, equation (2), including decay of the error factor"
+      lean: Erdos538.Results.uniform_estimate
+      module: Solution
+      status: proved
+    - source: "Theorem 1, finite truncation after equation (2)"
+      lean: Erdos538.Results.finite_estimate
+      module: Solution
+      status: proved
+    - source: "Theorem 2, equation (3)"
+      lean: Erdos538.Results.restricted_primes
+      module: Solution
+      status: proved
+    - source: "Theorem 2, equation (4), uniform epsilon formulation"
+      lean: Erdos538.Results.growing_multiplicity
+      module: Solution
+      status: proved
+    - source: "Theorem 5, equation (11), both extremal limits"
+      lean: Erdos538.Results.extremal_limits
+      module: Solution
+      status: proved
+    - source: "Theorem 5, identification of every positive leading constant"
+      lean: Erdos538.Results.constant_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 5, equivalence with convergence of the normalized coefficients"
+      lean: Erdos538.Results.existence_iff
+      module: Solution
+      status: proved
